@@ -1,6 +1,6 @@
 # 字劫 · MVP-03 浏览器试玩
 
-打开本仓库的 GitHub Pages 即可试玩，无需下载。
+试玩页：https://lemonnotmoe.github.io/zijie-playtest/
 
 - 试玩：页面中部游戏窗口
 - 合字图鉴：全部本体、伴生字、能力字与散件效果
