@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字劫｜MVP-03 浏览器试玩</title>
+  <meta name="description" content="《字劫》MVP-03 浏览器试玩：汉字合字构筑幸存者 Like。页面内含完整合字图鉴与怪物介绍。">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="页面导航">
+    <a class="wordmark" href="#top" aria-label="返回顶部"><span class="seal-mini">字</span><span>字劫</span></a>
+    <div class="nav-links">
+      <a class="is-play" href="#playtest">立即试玩</a>
+      <a href="#forms">合字图鉴</a>
+      <a href="#enemies">怪物图鉴</a>
+    </div>
+    <div class="nav-meta"><span>MVP-03</span><span class="nav-dot"></span><span>浏览器试玩版</span></div>
+  </nav>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="ink-orbit ink-orbit-left" aria-hidden="true">木</div>
+      <div class="ink-orbit ink-orbit-right" aria-hidden="true">大</div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> 2D 俯视角 · 汉字合字构筑 · Survivor-like</p>
+        <h1>拾字为刃，<br><em>合字成劫。</em></h1>
+        <p class="hero-lead">《字劫》把汉字结构做成战斗构筑。收集部首、合成完整字，每一次组字都会改变攻击方式。下面可以直接开打，也可以先翻完整图鉴。</p>
+        <div class="hero-actions">
+          <button class="primary-action" type="button" data-start-play><span>立即试玩</span><span aria-hidden="true">→</span></button>
+          <a class="text-action" href="#forms">先看合字与怪物图鉴</a>
+        </div>
+        <p class="device-note">无需下载 · 推荐电脑浏览器 · 首次加载约 50MB · 建议全屏后用键盘操作</p>
+      </div>
+      <div class="hero-glyph" aria-hidden="true">
+        <span class="glyph-shadow">字</span><span class="glyph-main">劫</span><span class="seal">可玩</span>
+      </div>
+    </section>
+
+    <section class="playtest-section" id="playtest" aria-labelledby="playtest-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">PLAY THE PROTOTYPE</p>
+          <h2 id="playtest-title">直接在这里试玩</h2>
+        </div>
+        <p>当前版本是 MVP-03：合字效果会写进右上构筑摘要，多余的人系部首仍可继续炼成伴生能力字。</p>
+      </div>
+
+      <div class="game-shell">
+        <div class="game-toolbar">
+          <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="game-title">字劫 · 森之章</span>
+          <div class="toolbar-actions">
+            <button type="button" id="fullscreen-btn" hidden>全屏</button>
+            <a href="./game/index.html" target="_blank" rel="noreferrer">独立窗口</a>
+          </div>
+        </div>
+        <div class="game-viewport">
+          <div class="game-poster" id="game-poster">
+            <div class="poster-rings" aria-hidden="true"><span>人</span><span>木</span><span>大</span></div>
+            <p>准备进入森之章</p>
+            <button type="button" data-start-play>加载并开始游戏</button>
+            <small>点击后开始加载游戏资源，请用 WASD 移动</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="游戏操作说明">
+        <div class="control-item"><kbd class="keycap">WASD / 方向键</kbd><span>移动</span></div>
+        <div class="control-item"><kbd class="keycap">自动</kbd><span>攻击</span></div>
+        <div class="control-item"><kbd class="keycap">1 / 2 / 3</kbd><span>选择升级</span></div>
+        <div class="control-item"><kbd class="keycap">F</kbd><span>确认合字</span></div>
+        <div class="control-item"><kbd class="keycap">Esc</kbd><span>退出本局</span></div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="section-kicker">WHY IT IS DIFFERENT</p>
+          <h2 id="about-title">把“字形”做成构筑语言</h2>
+        </div>
+      </div>
+      <div class="highlight-grid">
+        <article class="highlight-card">
+          <span class="card-number">01</span><span class="card-mark" aria-hidden="true">合</span>
+          <h3>部首不是被动加点</h3>
+          <p>收集部件、合成完整汉字，让构筑结果直接出现在战场上。人＋一是「大」，人＋火是「伙」。</p>
+        </article>
+        <article class="highlight-card">
+          <span class="card-number">02</span><span class="card-mark" aria-hidden="true">叠</span>
+          <h3>重复字也会继续生效</h3>
+          <p>本体一次只能留一个；多余的完整部首可以合成伴生字，伤害、弹体与特效会真实叠加。</p>
+        </article>
+        <article class="highlight-card">
+          <span class="card-number">03</span><span class="card-mark" aria-hidden="true">森</span>
+          <h3>一局看懂核心循环</h3>
+          <p>移动、自动战斗、拾取、升级与合字，在森之章垂直切片里完整串联。图鉴列出本版全部效果。</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="embedded-atlas" id="atlas">
+      <header class="atlas-hero">
+        <div class="atlas-hero-copy">
+          <p class="section-kicker">MVP-03 · COMPLETE CODEX</p>
+          <h2>完整图鉴：<br><em>合字效果与怪物。</em></h2>
+          <p>9 个人系本体、58 个能力字、23 个散件、20 类字义敌怪和森之章 Boss 木魇，都按当前可玩版本列出配方、效果与应对方式。</p>
+        </div>
+        <div class="atlas-hero-mark" aria-hidden="true"><span>图</span><small>可检索</small></div>
+      </header>
+
+      <section class="atlas-summary" aria-label="图鉴数量">
+        <div><strong>23</strong><span>个散件</span></div>
+        <div><strong>9</strong><span>个人系本体</span></div>
+        <div><strong>58</strong><span>个能力字</span></div>
+        <div><strong>20</strong><span>类字义敌怪</span></div>
+        <div><strong>1</strong><span>位章节 Boss</span></div>
+      </section>
+
+      <section class="atlas-tools" aria-label="图鉴筛选">
+        <label>
+          <span>检索图鉴</span>
+          <input id="atlas-query" placeholder="输入字、效果或战术，如：火、贯穿、鬼、减速">
+        </label>
+        <div class="atlas-filter-row" id="kind-filters" aria-label="内容类型"></div>
+        <div class="atlas-filter-row" id="tier-filters" aria-label="合字阶级"></div>
+      </section>
+
+      <div id="atlas-root">
+        <p class="atlas-empty">正在读取图鉴数据…</p>
+      </div>
+    </div>
+
+    <section class="build-section" aria-label="版本信息">
+      <div class="build-statement">
+        <p class="section-kicker">VERTICAL SLICE</p>
+        <h2>从玩法规则，到能上手的一局。</h2>
+      </div>
+      <dl class="build-facts">
+        <div><dt>引擎</dt><dd>Godot 4.7.1</dd></div>
+        <div><dt>当前版本</dt><dd>MVP-03 网页试玩</dd></div>
+        <div><dt>展示重点</dt><dd>合字构筑 / 战斗反馈 / 字义敌怪</dd></div>
+        <div><dt>试玩环境</dt><dd>桌面端现代浏览器，推荐键盘</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wordmark"><span class="seal-mini">字</span><span>字劫</span></div>
+    <p>浏览器试玩原型 · 图鉴对应 MVP-03 当前可玩版本</p>
+    <button type="button" data-start-play>开始试玩 ↑</button>
+  </footer>
+
+  <script src="./site.js" defer></script>
+</body>
+</html>
