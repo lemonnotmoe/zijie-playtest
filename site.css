@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "Zijie Body";
+  src: url("./fonts/NotoSansSC-VF.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zijie Display";
+  src: url("./fonts/MaShanZheng-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --paper: #e9dfc5;
   --paper-light: #f5efdf;
@@ -16,7 +32,7 @@ body {
   background-color: var(--paper);
   background-image: linear-gradient(rgba(61, 57, 45, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(61, 57, 45, .025) 1px, transparent 1px);
   background-size: 38px 38px;
-  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Noto Sans SC", serif;
+  font-family: "Zijie Body", "Noto Sans SC", system-ui, sans-serif;
 }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
@@ -46,6 +62,7 @@ button { color: inherit; }
 .eyebrow, .section-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--red-dark); font: 700 12px/1.4 system-ui, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
 .eyebrow span { width: 34px; height: 2px; background: var(--red); }
 h1, h2, h3, p { margin-top: 0; }
+h1, h2, .glyph-main, .glyph-shadow, .card-mark, .atlas-glyph, .boss-mark { font-family: "Zijie Display", "Zijie Body", sans-serif; font-weight: 400; }
 .hero h1 { margin-bottom: 30px; font-size: clamp(64px, 8.2vw, 132px); font-weight: 900; line-height: .96; letter-spacing: -.075em; }
 .hero h1 em { color: var(--red); font-style: normal; }
 .hero-lead { max-width: 650px; color: #4f4d45; font-size: clamp(17px, 1.55vw, 22px); line-height: 1.9; }

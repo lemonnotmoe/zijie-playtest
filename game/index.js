@@ -666,7 +666,19 @@ const Engine = (function () {
 	Engine.load = function (basePath, size) {
 		if (loadPromise == null) {
 			loadPath = basePath;
-			loadPromise = preloader.loadPromise(`${loadPath}.wasm`, size, true);
+			const chunkSize = 5 * 1024 * 1024;
+			const chunkCount = Math.ceil(size / chunkSize);
+			const chunks = Array.from({ length: chunkCount }, function (_, index) {
+				const suffix = String(index).padStart(2, '0');
+				const currentSize = Math.min(chunkSize, size - (index * chunkSize));
+				return preloader.loadPromise(`${loadPath}.wasm.part${suffix}`, currentSize, true)
+					.then(function (response) { return response.arrayBuffer(); });
+			});
+			loadPromise = Promise.all(chunks).then(function (buffers) {
+				return new Response(new Blob(buffers, { type: 'application/wasm' }), {
+					headers: { 'content-type': 'application/wasm' },
+				});
+			});
 			requestAnimationFrame(preloader.animateProgress);
 		}
 		return loadPromise;
@@ -751,7 +763,21 @@ const Engine = (function () {
 			 * @returns {Promise} A Promise that resolves once the file is loaded.
 			 */
 			preloadFile: function (file, path) {
-				return preloader.preload(file, path, this.config.fileSizes[file]);
+				const size = this.config.fileSizes[file];
+				if (typeof file === 'string' && file.endsWith('.pck') && size > 5 * 1024 * 1024) {
+					const chunkSize = 5 * 1024 * 1024;
+					const chunkCount = Math.ceil(size / chunkSize);
+					const chunks = Array.from({ length: chunkCount }, function (_, index) {
+						const suffix = String(index).padStart(2, '0');
+						const currentSize = Math.min(chunkSize, size - (index * chunkSize));
+						return preloader.loadPromise(`${file}.part${suffix}`, currentSize, true)
+							.then(function (response) { return response.arrayBuffer(); });
+					});
+					return Promise.all(chunks)
+						.then(function (buffers) { return new Blob(buffers).arrayBuffer(); })
+						.then(function (buffer) { return preloader.preload(buffer, path, size); });
+				}
+				return preloader.preload(file, path, size);
 			},
 
 			/**
